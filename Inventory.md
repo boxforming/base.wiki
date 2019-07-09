@@ -54,7 +54,7 @@ ansible -i ./.ansible/inventory.ini demo -m setup
 
 More complicated task: playbook with single task (`.ansible/reload-multimon.yml`).
 
-```
+```yaml
 ---
 - hosts: "{{ host }}"
   tasks:
