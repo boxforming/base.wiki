@@ -40,3 +40,38 @@ In this inventory you can see 3 groups: `demo`, `facade` and `windows`.
 `windows` group used to be a parent for other two and thus provide common variables `ansible_*`.
 
 Additionally every host in group have it's own `workDir` and `controlPort` variable.
+
+Target machine's certificates located at `.ansible` directory.
+
+Put sample inventory into `.ansible/inventory.ini` and modify to your needs.
+
+Let's test access to the all machines in the demo group. Command below will launch
+ansible with setup module (`-m setup`).
+
+```
+ansible -i ./.ansible/inventory.ini demo -m setup
+```
+
+More complicated task: playbook with single task (`.ansible/reload-multimon.yml`).
+
+```
+---
+- hosts: "{{ host }}"
+  tasks:
+    - name: Refreshing MultiMon
+      win_uri:
+        url: "http://localhost:{{ controlPort }}/api/control/refresh"
+        method: GET
+        force_basic_auth: yes
+        user: aaa
+        password: bbb
+      register: http_output
+```
+
+We provide targets (`hosts` key) through `host` variable at command launch. 
+
+In this case command will be like this:
+
+```
+ansible-playbook -e host=demo -i ./.ansible/inventory.ini ./.ansible/reload-multimon.yml
+```
