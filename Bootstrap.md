@@ -75,7 +75,7 @@ pip3 install pywinrm || pip install pywinrm
 ### WIP: Launch Web Server to access certificate
 
 ```
-python -m SimpleHTTPServer 8000
+python -m $(python -c 'import sys; print("http.server" if sys.version_info[:2] > (2,7) else "SimpleHTTPServer")')
 ```
 
 ## Target machine
