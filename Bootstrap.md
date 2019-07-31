@@ -38,8 +38,8 @@ Run this command from terminal. Certificate will be generated automatically.
 
 TODO
 
-```
-/bin/sh -e "$(curl -fsSL https://raw.githubusercontent.com/boxforming/install/master/unix)"
+```shell
+source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.sh) ; new_client_auth_cert "username"
 ```
 
 #### Using PowerShell on Windows
