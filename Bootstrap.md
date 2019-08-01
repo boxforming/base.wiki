@@ -1,11 +1,19 @@
-## Control Windows remotely
+## Controlling computers remotely
 
-Accessing and remoting for Windows hosts is a quite
-complicated task. [Ansible](https://ansible.com) team
+**macOS** and **Linux** usually using `ssh` to provide remote access.
+Control machine also can be of any OS, there is plenty of them.
+
+Contrariwise, crossplatform tools to manage remote
+**Windows** hosts is a quite rare kind. [Ansible](https://ansible.com) team
 did magnificent work to bring Unix to Windows remoting
 to working state. Unfortunately, we spend multiple days to
 make installation usable.
 
+Purpose of this guide is to prepare computer for remote access
+as much painless as we can. Ideally, we should run one time
+a few commands on operator computer to generate access keys and certificates
+and grant access for them on client machines. All other
+automation and management tasks should be done using remote access.
 
 ## Operator's computer
 
@@ -19,7 +27,15 @@ New-ClientAuthCert -Username <target-user-name>
 Start-CertShareServer -Username <target-user-name>
 ```
 
-[Configure target fast lane](#tldr-windows-1)
+### TL;DR macOS/Linux
+
+```shell
+source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.sh) 
+new_client_auth_cert "username"
+start_cert_share_server "username"
+```
+
+Fast lane: [Configure target](#target-machine)
 
 ### Certificate generation
 
@@ -42,6 +58,10 @@ on target machine. To do so, we need to launch simple command
 which will install certificate into computer's certificate store,
 and will assign it to the user's account.
 
+Additionally, ssh-compatible `key.pub` file also generated,
+so you can also use the private key for ssh logins.
+
+
 #### Using OpenSSL on Linux and Mac
 
 Run this command from terminal. Certificate, Private and Public SSH keys will be generated automatically.
@@ -54,7 +74,7 @@ source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/script
 
 Launch Powershell with Administrative privileges, run command below:
 
-```
+```powershell
 New-ClientAuthCert -Username <target-user-name>
 ```
 
