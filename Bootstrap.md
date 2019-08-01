@@ -9,6 +9,16 @@ make installation usable.
 
 ## Operator's computer
 
+### TL;DR Windows
+
+Launch Powershell with Administrative privileges, run command below and don't close window.
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.psm1 | iex
+New-ClientAuthCert -Username <target-user-name>
+Start-CertShareServer -Username <target-user-name>
+```
+
 ### Certificate generation
 
 To access Windows host you can use at least
@@ -30,13 +40,9 @@ on target machine. To do so, we need to launch simple command
 which will install certificate into computer's certificate store,
 and will assign it to the user's account.
 
-
-
 #### Using OpenSSL on Linux and Mac
 
-Run this command from terminal. Certificate will be generated automatically.
-
-TODO
+Run this command from terminal. Certificate, Private and Public SSH keys will be generated automatically.
 
 ```shell
 source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.sh) ; new_client_auth_cert "username"
@@ -47,7 +53,7 @@ source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/script
 Launch Powershell with Administrative privileges, run command below:
 
 ```
-iwr -useb http://apla.me/boxforming.ps1 | iex ; New-ClientAuthCert -Username <target-user-name>
+New-ClientAuthCert -Username <target-user-name>
 ```
 
 `New-ClientAuthCert` cmdlet allows you to create new self-signed certificate
@@ -68,48 +74,59 @@ from Ansible.
 After ansible successfully installed, install pywinrm
 module to access Windows machines by installing
 
-```
+```shell
 pip3 install pywinrm || pip install pywinrm
 ```
 
-### WIP: Launch Web Server to access certificate
+### Launch Web Server to access certificate
 
+#### Windows:
+
+```powershell
+Start-CertShareServer -Username <target-user-name>
 ```
+
+#### macOS or Linux (WIP)
+
+```shell
 python -m $(python -c 'import sys; print("http.server" if sys.version_info[:2] > (2,7) else "SimpleHTTPServer")')
 ```
 
 ## Target machine
 
-Launch Powershell with Administrative privileges, run command below and don't close window.
+### TL;DR Windows
 
-```
-iwr -useb http://apla.me/boxforming.ps1 | iex
+Launch Powershell with Administrative privileges, run those commands:
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.psm1 | iex
+Enable-WinRM -Verbose
+Import-ClientAuthCert -Url http://<control machine ip>:50580/cert.pem
+Initialize-Insomnia
 ```
 
 ### Setup WinRM
 
 Launch `Install-WinRM` cmdlet in the `powershell` window.
 
-```
-Install-WinRM -Verbose
+```powershell
+Enable-WinRM -Verbose
 ```
 
 ### Install certificate
 
 To simplify bootstrap you can share your certificate using Web server.
 
-In this case, first download certificate with
+Importing client auth certificate from http server:
 
+```powershell
+Import-ClientAuthCert -Url http://<control machine ip>:50580/cert.pem
 ```
-Download-Cert -Url http://site.com/cert.pem -File cert.pem
-```
 
-Replace `site.com`  with actual site url.
+Or use local file:
 
-Binding certificate to the current user account:
-
-```
-Assign-Cert -File C:\Users\admin\cert.pem
+```powershell
+Import-ClientAuthCert -File C:\Users\admin\cert.pem
 ```
 
 After assignment you'll get message like this:
