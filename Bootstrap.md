@@ -19,6 +19,8 @@ New-ClientAuthCert -Username <target-user-name>
 Start-CertShareServer -Username <target-user-name>
 ```
 
+[Configure target fast lane](#tldr-windows-1)
+
 ### Certificate generation
 
 To access Windows host you can use at least
