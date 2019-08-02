@@ -1,7 +1,7 @@
 ## Controlling computers remotely
 
 **macOS** and **Linux** usually using `ssh` to provide remote access.
-Control machine also can be of any OS, there is plenty of them.
+There is plenty of terminal applications to use on controller machine under any OS.
 
 Contrariwise, crossplatform tools to manage remote
 **Windows** hosts is a quite rare kind. [Ansible](https://ansible.com) team
@@ -29,13 +29,19 @@ Start-CertShareServer -Username <target-user-name>
 
 ### TL;DR macOS/Linux
 
+Launch your preferred terminal application and using bash shell launch:
+
 ```shell
 source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.sh) 
 new_client_auth_cert "username"
 start_cert_share_server "username"
 ```
 
+Window should stay open until the end of procedure.
+
 Fast lane: [Configure target](#target-machine)
+
+Detailed guide:
 
 ### Certificate generation
 
@@ -51,9 +57,9 @@ at operator's side.
 
 We need to create certificate for use on operator's computer
 and then transfer it to the target machines.
-Please do not create certificate on target computer!
+**Please do not create certificate on target computer!**
 
-Client authentication certificate will be bound to the user account
+Windows client authentication certificate will be bound to the user account
 on target machine. To do so, we need to launch simple command
 which will install certificate into computer's certificate store,
 and will assign it to the user's account.
@@ -125,6 +131,17 @@ iwr -useb https://raw.githubusercontent.com/boxforming/base/master/scripts/boxfo
 Enable-WinRM -Verbose
 Import-ClientAuthCert -Url http://<control machine ip>:50580/cert.pem
 Initialize-Insomnia
+```
+
+### TL;DR macOS/Linux (WIP, not works yet)
+
+Launch Powershell with Administrative privileges, run those commands:
+
+```shell
+source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.sh) 
+enable_sshd
+import_client_auth_cert "username"
+initialise_insomnia
 ```
 
 ### Setup WinRM
