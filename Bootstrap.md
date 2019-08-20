@@ -31,6 +31,14 @@ Start-CertShareServer -Username <target-user-name>
 
 Launch your preferred terminal application and using bash shell launch:
 
+macOS
+
+```shell
+source /dev/stdin <<< "$(curl -s https://raw.githubusercontent.com/boxforming/base/master/scripts/disksys.sh)"
+```
+
+Linux
+
 ```shell
 source <(curl -s https://raw.githubusercontent.com/boxforming/base/master/scripts/boxforming.sh) 
 new_client_auth_cert "username"
