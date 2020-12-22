@@ -1,3 +1,4 @@
+mail server with multiple domains
 https://www.vennedey.net/resources/2-LDAP-managed-mail-server-with-Postfix-and-Dovecot-for-multiple-domains
 
 https://github.com/tomav/docker-mailserver
