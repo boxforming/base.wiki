@@ -3,6 +3,8 @@ Just notes now
 create own CA, with CRL
 https://github.com/OpenVPN/easy-rsa
 
+https://www.ejbca.org/
+
 OCSP options:
 
  * nodejs: https://github.com/indutny/ocsp
