@@ -1,9 +1,14 @@
 Just notes now
 
 create own CA, with CRL
-https://github.com/OpenVPN/easy-rsa
 
-https://www.ejbca.org/
+ * https://www.dogtagpki.org/wiki/PKI_Main_Page
+ * https://www.ejbca.org/
+ * https://github.com/OpenVPN/easy-rsa
+
+JS Certificate Authority https://github.com/kjur/jsrsasign
+
+https://security.stackexchange.com/questions/134100/difference-between-ocsp-crl-and-cdp
 
 OCSP options:
 
