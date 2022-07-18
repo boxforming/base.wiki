@@ -122,10 +122,10 @@ pip3 install pywinrm || pip install pywinrm
 Start-CertShareServer -Username <target-user-name>
 ```
 
-#### macOS or Linux (WIP)
+#### macOS or Linux
 
 ```shell
-python -m $(python -c 'import sys; print("http.server" if sys.version_info[:2] > (2,7) else "SimpleHTTPServer")')
+python3 -m http.server 50850 || python -m SimpleHTTPServer 50850
 ```
 
 ## Target machine
